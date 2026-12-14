@@ -1,3 +1,45 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@import 'tailwindcss';
+
+@theme {
+  /* Typography */
+  --font-heading: 'Archivo Variable', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+
+  /* Brand */
+  --color-brand-navy: #14284b;
+  --color-brand-teal: #007b94;
+  --color-brand-soft: #e8f5f7;
+
+  /* Neutrals */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7fafc;
+  --color-text: #26364b;
+  --color-text-muted: #718096;
+  --color-border: #e5ebf0;
+
+  /* Status */
+  --color-success: #159b70;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}
