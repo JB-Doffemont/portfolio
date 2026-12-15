@@ -12,6 +12,7 @@
   /* Brand */
   --color-brand-navy: #14284b;
   --color-brand-teal: #007b94;
+  --color-brand-teal-hover: #008da8;
   --color-brand-soft: #e8f5f7;
 
   /* Neutrals */
@@ -42,4 +43,10 @@
   h4 {
     font-family: var(--font-heading);
   }
+}
+
+@utility site-container {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
 }
