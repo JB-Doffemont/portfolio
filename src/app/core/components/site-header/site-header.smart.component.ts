@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,14 @@ import { Component } from '@angular/core';
   styleUrl: './site-header.smart.component.css',
   templateUrl: './site-header.smart.component.html'
 })
-export class SiteHeaderSmartComponent {}
+export class SiteHeaderSmartComponent {
+ readonly isMenuOpen = signal<boolean>(false);
+
+ toggleMenu(): void {
+  this.isMenuOpen.update(isOpen => !isOpen);
+ }
+
+ closeMenu(): void {
+  this.isMenuOpen.set(false);
+ }
+}
