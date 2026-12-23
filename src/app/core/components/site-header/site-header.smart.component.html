@@ -5,31 +5,13 @@
 
     <!-- Navigation principale -->
     <nav aria-label="Navigation principale" class="hidden lg:flex flex-1 items-center gap-x-6">
-      <a
-        href="#home"
-        class="relative py-1 text-xs font-semibold text-text-muted after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-teal"
-        >ACCUEIL</a
-      >
-      <a
-        href="#work"
-        class="py-1 text-xs font-semibold text-text-muted transition-colors duration-200 hover:text-brand-teal"
-        >PROJETS</a
-      >
-            <a
-        href="#skills"
-        class="py-1 text-xs font-semibold text-text-muted transition-colors duration-200 hover:text-brand-teal"
-        >COMPÉTENCES</a
-      >
-      <a
-        href="#experiences"
-        class="py-1 text-xs font-semibold text-text-muted transition-colors duration-200 hover:text-brand-teal"
-        >PARCOURS</a
-      >
-      <a
-        href="#about"
-        class="whitespace-nowrap py-1 text-xs font-semibold text-text-muted transition-colors duration-200 hover:text-brand-teal"
-        >À PROPOS</a
-      >
+      @for (item of navigationItems; track item.href) {
+        <a
+          [href]="item.href"
+          class="relative py-1 text-xs font-semibold text-text-muted"
+          >{{ item.label }}</a
+        >
+      }
     </nav>
 
     <div class="ml-auto flex items-center gap-2">
@@ -119,9 +101,8 @@
     [attr.aria-hidden]="!isMenuOpen()"
     [attr.inert]="isMenuOpen() ? null : ''"
   >
-    <a href="#accueil" (click)="closeMenu()">ACCUEIL</a>
-    <a href="#experiences" (click)="closeMenu()">EXPÉRIENCE</a>
-    <a href="#competences" (click)="closeMenu()">COMPÉTENCES</a>
-    <a href="#apropos" (click)="closeMenu()">À PROPOS</a>
+    @for (item of navigationItems; track item.href) {
+      <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+    }
   </nav>
 </header>

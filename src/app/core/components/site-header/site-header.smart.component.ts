@@ -8,6 +8,12 @@ import { Component, signal } from '@angular/core';
 })
 export class SiteHeaderSmartComponent {
  readonly isMenuOpen = signal<boolean>(false);
+ readonly navigationItems = [
+  { label: 'ACCUEIL', href: '#home' },
+  { label: 'PROJETS', href: '#projects' },
+  { label: 'COMPÉTENCES', href: '#skills' },
+  { label: 'EXPÉRIENCES', href: '#experiences' },
+] as const;
 
  toggleMenu(): void {
   this.isMenuOpen.update(isOpen => !isOpen);
