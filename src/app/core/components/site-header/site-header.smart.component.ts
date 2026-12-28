@@ -12,7 +12,7 @@ export class SiteHeaderSmartComponent {
   { label: 'ACCUEIL', href: '#home' },
   { label: 'PROJETS', href: '#projects' },
   { label: 'COMPÉTENCES', href: '#skills' },
-  { label: 'EXPÉRIENCES', href: '#experiences' },
+  { label: 'PARCOURS', href: '#experiences' },
 ] as const;
 
  toggleMenu(): void {
