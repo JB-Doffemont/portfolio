@@ -11,86 +11,119 @@
       ></div>
 
       <p class="text-xs text-success">
-        <span class="text-sm font-medium">Disponible</span> pour de nouvelles opportunités
+        <span class="text-sm font-medium">{{ heroContent().availability }}</span> pour de nouvelles
+        opportunités
       </p>
     </div>
 
     <p class="text-[0.7em] font-medium text-brand-teal uppercase">
-      Développeur FullStack · Java · Angular
+      {{ heroContent().role }}
     </p>
 
-    <h1 class="text-6xl font-extrabold">
-      Je conçois et maintiens des applications <span class="text-brand-teal">en production</span>
+    <h1 class="text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+      {{ heroContent().title }}
+      <span class="text-brand-teal">{{ heroContent().titleHighlight }}</span>
     </h1>
 
     <p class="md:text-xl text-lg">
-      Spécialisé en Java et Angular, je conçois des solutions performantes, sécurisées et
-      maintenables, du backend Spring Boot aux interfaces modernes Angular.
+      {{ heroContent().description }}
     </p>
 
-    <div class="flex flex-col">
-      <div class="flex flex-wrap gap-2 my-1 whitespace-nowrap">
-        <span
-          class="py-2 px-6 content-center text-center rounded-lg bg-surface-muted border border-border"
-          >Java</span
-        >
-        <span
-          class="py-2 px-6 content-center text-center rounded-lg bg-surface-muted border border-border"
-          >Spring Boot</span
-        >
-        <span
-          class="py-2 px-6 content-center text-center rounded-lg bg-surface-muted border border-border"
-          >Angular</span
-        >
-      </div>
-      <div class="flex flex-wrap gap-2 my-1 whitespace-nowrap">
-        <span
-          class="py-2 px-6 content-center text-center rounded-lg bg-surface-muted border border-border"
-          >PostgreSQL</span
-        >
-        <span
-          class="py-2 px-6 content-center text-center rounded-lg bg-surface-muted border border-border"
-          >Github Actions</span
-        >
-        <span
-          class="py-2 px-6 content-center text-center rounded-lg bg-surface-muted border border-border"
-          >Azure Cloud</span
-        >
-      </div>
+    <div class="flex flex-wrap gap-2">
+      @for (technology of heroContent().technologies; track technology) {
+        <span class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-center">
+          {{ technology }}
+        </span>
+      }
     </div>
 
     <div class="flex flex-wrap items-center gap-4">
       <a
-        href="#experiences"
-        class="py-2 px-6 text-center font-medium  rounded-lg bg-brand-teal border border-brand-teal text-white"
-        >Voir mon parcours</a
+        [href]="heroContent().actions.experiences.href"
+        class="rounded-lg border border-brand-teal bg-brand-teal px-6 py-2 font-medium text-white"
       >
-      <div
-        class="flex py-2 px-6 items-center font-medium rounded-lg bg-surface-muted border border-border gap-2"
+        {{ heroContent().actions.experiences.label }}
+      </a>
+
+      <a
+        [href]="heroContent().actions.contact.href"
+        class="flex items-center gap-2 rounded-lg border border-border bg-surface-muted px-6 py-2 font-medium"
       >
         <img src="/icons/mail.svg" alt="" class="size-4" />
-        <a href="#contact">Me contacter</a>
-      </div>
+        {{ heroContent().actions.contact.label }}
+      </a>
 
-      <div
-        class="flex py-2 px-6 items-center font-medium  rounded-lg border border-brand-teal gap-2"
+      <a
+        [href]="heroContent().actions.resume.href"
+        class="flex items-center gap-2 rounded-lg border border-brand-teal px-6 py-2 text-brand-teal"
       >
-        <a href="#resume" class="text-brand-teal">Télécharger mon CV</a>
+        {{ heroContent().actions.resume.label }}
         <img src="/icons/right-arrow.svg" alt="" class="size-6" />
-      </div>
+      </a>
     </div>
   </div>
 
-  <div class="flex flex-col items-center lg:col-span-5">
-    <img src="/images/profil.png" alt="Portrait" class="h-90 w-full max-w-70 rounded-t-lg object-cover" />
+  <div class="flex flex-col items-center lg:col-span-5 lg:items-end">
+    <div class="relative w-full max-w-70">
+      <div class="absolute -left-24 top-8 hidden w-20 lg:block">
+        <p class="text-sm font-medium leading-snug text-brand-teal">
+          {{ heroContent().callout }}
+        </p>
 
-    <div
-      class="flex w-full max-w-70 px-2 justify-between py-4 border-b border-l border-r border-border gap-2"
-    >
-      <p class="text-2xl font-bold self-center">JB</p>
-      <div class="flex gap-1">
-        <img src="/icons/map-marker.svg" alt="" class="size-4 self-center" />
-        <p class="text-md font-semibold text-text-muted self-center">Nice, France</p>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 64 44"
+          fill="none"
+          class="ml-auto mt-2 w-14 text-brand-teal"
+        >
+          <!-- Trajectoire courbée -->
+          <path
+            d="M8 3 C13 15 21 21 29 25 C37 30 45 32 54 34"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Pointe de la flèche -->
+          <path
+            d="M46 28 L54 34 L43 36"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <div class="relative">
+        <img
+          [src]="heroContent().profile.imageSrc"
+          [alt]="heroContent().profile.imageAlt"
+          class="h-90 w-full rounded-t-lg object-cover"
+        />
+
+        <span
+          class="absolute right-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-text shadow-sm"
+        >
+          <span class="size-2 rounded-full bg-success"></span>
+          Open to work
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-3 border-x border-b border-border bg-surface px-3 py-4">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xl font-bold text-brand-navy">
+            {{ heroContent().profile.name }}
+          </p>
+
+          <div class="flex items-center gap-1">
+            <img src="/icons/map-marker.svg" alt="" class="size-4" />
+            <p class="text-sm font-semibold text-text-muted">
+              {{ heroContent().profile.location }}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>

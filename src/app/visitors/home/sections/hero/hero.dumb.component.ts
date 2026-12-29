@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { HeroContent } from './hero.interface';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './hero.dumb.component.css',
   templateUrl: './hero.dumb.component.html',
 })
-export class HeroDumbComponent {}
+export class HeroDumbComponent {
+readonly heroContent = input.required<HeroContent>();
+}
