@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import { HeroDumbComponent } from './sections/hero/hero.dumb.component';
 import { HeroContent } from './sections/hero/hero.interface';
+import { StatsContent } from './sections/stats/stats.interface';
+import { StatsDumbComponent } from './sections/stats/stats.dumb.component';
 
 @Component({
-  imports: [HeroDumbComponent],
+  imports: [HeroDumbComponent, StatsDumbComponent],
   selector: 'app-home',
   styleUrl: './home.page.component.css',
   templateUrl: './home.page.component.html',
@@ -49,5 +51,27 @@ export class HomePageComponent {
     imageAlt: 'Portrait professionnel de JB',
     location: 'Nice, France',
   },
+};
+
+readonly statsContent: StatsContent = {
+  title: '01 // Quelques chiffres',
+  statsItems: [
+  {
+    value: '3',
+    label: "années d'expérience",
+  },
+  {
+    value: '4+',
+    label: 'projets pro',
+  },
+  {
+    value: '2',
+    label: 'certifications',
+  },
+  {
+    value: '∞',
+    label: 'toujours en apprentissage',
+  },
+  ]
 };
 }
